@@ -1,0 +1,3 @@
+GitHub Pages deployment smoke test.
+
+This file is intentionally harmless and exists only to verify the push-to-deploy workflow.
