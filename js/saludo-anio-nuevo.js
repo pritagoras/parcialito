@@ -1,4 +1,4 @@
-import { registrarEventoActividad, idSesionActividad } from './actividad.js?v=20270101-saludo1';
+import { registrarEventoActividad, idSesionActividad } from './actividad.js?v=20261113-1';
 
 const CAMPANIA = 'feliz-ano-nuevo-2027';
 const EVENTO = 'saludo_anio_nuevo_mostrado';
