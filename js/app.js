@@ -11,6 +11,7 @@ import { rankingActivo, limpiarApodo, guardarPartida, guardarProgreso, registrar
 import { idDispositivo, infoDispositivo, perfilDispositivo } from './dispositivo.js?v=20261112-dispositivos3';
 import { iniciarTelemetria } from './telemetria.js?v=20261112-dispositivos4';
 import { iniciarActividad, registrarEventoActividad, idSesionActividad } from './actividad.js?v=20261113-1';
+import { iniciarSaludoAnioNuevo } from './saludo-anio-nuevo.js?v=20270101-saludo1';
 import { abrirReplicacion, TITULO as TITULO_REPLICACION } from './replicacion.js?v=dev';
 import { abrirCuadro, TITULO as TITULO_CUADRO } from './cuadro.js?v=dev';
 import { abrirHorquilla, TITULO as TITULO_HORQUILLA } from './horquilla.js?v=dev';
@@ -3613,3 +3614,4 @@ anotarEntrada();
 iniciarActividad().catch(() => {});
 iniciarTelemetria().catch(() => {});
 iniciar();
+iniciarSaludoAnioNuevo();

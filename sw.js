@@ -13,6 +13,7 @@ const SHELL = [
   './js/dispositivo.js',
   './js/telemetria.js',
   './js/actividad.js',
+  './js/saludo-anio-nuevo.js',
   './js/replicacion.js',
   './js/cuadro.js',
   './js/horquilla.js',
