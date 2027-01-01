@@ -43,6 +43,17 @@ function agregarEstilos() {
   document.head.appendChild(style);
 }
 
+function yaSeMostro() {
+  try { if (localStorage.getItem(CLAVE) === 'mostrado') return true; } catch {}
+  try { if (sessionStorage.getItem(CLAVE) === 'mostrado') return true; } catch {}
+  return false;
+}
+
+function marcarMostrado() {
+  try { localStorage.setItem(CLAVE, 'mostrado'); return; } catch {}
+  try { sessionStorage.setItem(CLAVE, 'mostrado'); } catch {}
+}
+
 function esperarSesionYRegistrar() {
   let intentos = 0;
   const timer = setInterval(() => {
@@ -83,19 +94,16 @@ function mostrar() {
     }
   });
   document.body.appendChild(overlay);
+  marcarMostrado();
   esperarSesionYRegistrar();
 }
 
 export function iniciarSaludoAnioNuevo() {
   const hoy = fechaArgentina();
   if (hoy < INICIO || hoy > FIN) return;
-  try {
-    if (localStorage.getItem(CLAVE) === 'mostrado') return;
-    // Se marca al insertarlo en pantalla: cerrar el modal no genera un segundo saludo.
-    localStorage.setItem(CLAVE, 'mostrado');
-  } catch {
-    if (sessionStorage.getItem(CLAVE) === 'mostrado') return;
-    sessionStorage.setItem(CLAVE, 'mostrado');
-  }
-  window.setTimeout(mostrar, 850);
+  if (yaSeMostro()) return;
+  // La marca se guarda al insertarlo en pantalla, no antes del pequeño retraso.
+  window.setTimeout(() => {
+    if (!yaSeMostro()) mostrar();
+  }, 850);
 }
